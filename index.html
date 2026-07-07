@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>霓虹贪吃蛇</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="play-surface" aria-label="霓虹贪吃蛇小游戏">
+            <header class="hud">
+                <div class="brand">
+                    <span class="brand-mark" aria-hidden="true">S</span>
+                    <div>
+                        <h1>霓虹贪吃蛇</h1>
+                        <p>Neon Snake</p>
+                    </div>
+                </div>
+
+                <div class="stats" aria-label="游戏数据">
+                    <div class="stat">
+                        <span>分数</span>
+                        <strong id="score">0</strong>
+                    </div>
+                    <div class="stat">
+                        <span>最高</span>
+                        <strong id="bestScore">0</strong>
+                    </div>
+                    <div class="stat">
+                        <span>等级</span>
+                        <strong id="level">1</strong>
+                    </div>
+                </div>
+
+                <div class="actions" aria-label="游戏操作">
+                    <button class="icon-button" id="musicBtn" type="button" aria-label="开启背景音乐" aria-pressed="false" title="背景音乐">
+                        <span aria-hidden="true">♪</span>
+                    </button>
+                    <button class="icon-button" id="pauseBtn" type="button" aria-label="暂停" title="暂停" disabled>
+                        <span aria-hidden="true">Ⅱ</span>
+                    </button>
+                    <button class="icon-button" id="restartBtn" type="button" aria-label="重新开始" title="重新开始">
+                        <span aria-hidden="true">↻</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="game-zone">
+                <canvas id="gameCanvas" width="720" height="720" aria-label="游戏区域"></canvas>
+
+                <div class="speed-chip" aria-label="速度">
+                    <span>速度</span>
+                    <strong id="speedLabel">1.0x</strong>
+                </div>
+
+                <div class="overlay is-visible" id="overlay">
+                    <div class="overlay-panel" role="dialog" aria-live="polite" aria-labelledby="overlayTitle">
+                        <p id="statusLabel">准备就绪</p>
+                        <h2 id="overlayTitle">点亮赛道</h2>
+                        <button class="primary-button" id="startBtn" type="button">开始游戏</button>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="control-deck">
+                <div class="level-track" aria-label="等级进度">
+                    <span id="progressText">下一等级 50 分</span>
+                    <div class="track">
+                        <i id="levelProgress"></i>
+                    </div>
+                </div>
+
+                <label class="volume-control" for="volumeControl">
+                    <span>音量</span>
+                    <input id="volumeControl" type="range" min="0" max="100" value="42">
+                </label>
+            </footer>
+
+            <nav class="dpad" aria-label="移动方向">
+                <button class="dpad-button up" type="button" data-direction="up" aria-label="向上">▲</button>
+                <button class="dpad-button left" type="button" data-direction="left" aria-label="向左">◀</button>
+                <button class="dpad-button center" type="button" aria-hidden="true" tabindex="-1"></button>
+                <button class="dpad-button right" type="button" data-direction="right" aria-label="向右">▶</button>
+                <button class="dpad-button down" type="button" data-direction="down" aria-label="向下">▼</button>
+            </nav>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

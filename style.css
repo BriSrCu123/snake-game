@@ -1,0 +1,484 @@
+:root {
+    color-scheme: dark;
+    --bg: #10120f;
+    --surface: #171a16;
+    --surface-strong: #20251f;
+    --line: rgba(233, 244, 217, 0.14);
+    --text: #f7f2e7;
+    --muted: #aeb9aa;
+    --lime: #9cff6e;
+    --mint: #44e2a1;
+    --coral: #ff6b5f;
+    --amber: #ffce58;
+    --shadow: rgba(0, 0, 0, 0.42);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    background:
+        linear-gradient(135deg, rgba(156, 255, 110, 0.07) 0 1px, transparent 1px 22px),
+        linear-gradient(45deg, rgba(255, 107, 95, 0.05) 0 1px, transparent 1px 26px),
+        linear-gradient(135deg, #0e110f 0%, #151611 48%, #0d1411 100%);
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    border: 0;
+}
+
+.app-shell {
+    width: min(1180px, calc(100vw - 32px));
+    min-height: 100vh;
+    margin: 0 auto;
+    display: grid;
+    place-items: center;
+    padding: 24px 0;
+}
+
+.play-surface {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(320px, 720px) minmax(260px, 340px);
+    grid-template-areas:
+        "hud hud"
+        "game dpad"
+        "deck dpad";
+    gap: 16px;
+    align-items: stretch;
+}
+
+.hud,
+.control-deck,
+.dpad {
+    background: rgba(23, 26, 22, 0.92);
+    border: 1px solid var(--line);
+    box-shadow: 0 18px 44px var(--shadow);
+    backdrop-filter: blur(18px);
+}
+
+.hud {
+    grid-area: hud;
+    min-height: 92px;
+    border-radius: 8px;
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) minmax(300px, 480px) auto;
+    gap: 16px;
+    align-items: center;
+    padding: 16px;
+}
+
+.brand {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand-mark {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    color: #10200d;
+    font-weight: 900;
+    font-size: 1.45rem;
+    background: linear-gradient(135deg, var(--lime), var(--amber));
+    box-shadow: 0 0 24px rgba(156, 255, 110, 0.28);
+}
+
+.brand h1,
+.brand p {
+    margin: 0;
+}
+
+.brand h1 {
+    font-size: clamp(1.55rem, 2.8vw, 2.35rem);
+    line-height: 1;
+    letter-spacing: 0;
+}
+
+.brand p {
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.stats {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.stat {
+    min-width: 0;
+    min-height: 62px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+    border: 1px solid var(--line);
+}
+
+.stat span {
+    display: block;
+    color: var(--muted);
+    font-size: 0.78rem;
+}
+
+.stat strong {
+    display: block;
+    margin-top: 4px;
+    color: var(--amber);
+    font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+    line-height: 1;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.icon-button,
+.dpad-button,
+.primary-button {
+    cursor: pointer;
+    user-select: none;
+    transition: transform 160ms ease, border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+.icon-button {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    color: var(--text);
+    background: #222820;
+    border: 1px solid rgba(247, 242, 231, 0.13);
+}
+
+.icon-button span {
+    font-size: 1.3rem;
+    line-height: 1;
+}
+
+.icon-button:hover,
+.dpad-button:hover,
+.primary-button:hover {
+    transform: translateY(-1px);
+}
+
+.icon-button:active,
+.dpad-button:active,
+.primary-button:active {
+    transform: translateY(1px) scale(0.98);
+}
+
+.icon-button[aria-pressed="true"] {
+    color: #10200d;
+    background: linear-gradient(135deg, var(--lime), var(--mint));
+    box-shadow: 0 0 24px rgba(68, 226, 161, 0.22);
+}
+
+.icon-button:disabled {
+    cursor: not-allowed;
+    color: rgba(247, 242, 231, 0.38);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.game-zone {
+    grid-area: game;
+    position: relative;
+    min-width: 0;
+    aspect-ratio: 1;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(247, 242, 231, 0.16);
+    background: #101410;
+    box-shadow: 0 24px 60px var(--shadow), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+}
+
+.speed-chip {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    min-width: 94px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--text);
+    background: rgba(12, 16, 13, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+}
+
+.speed-chip span {
+    color: var(--muted);
+    font-size: 0.76rem;
+}
+
+.speed-chip strong {
+    color: var(--lime);
+    font-size: 0.95rem;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    display: none;
+    place-items: center;
+    padding: 24px;
+    background: rgba(8, 12, 9, 0.58);
+    backdrop-filter: blur(10px);
+}
+
+.overlay.is-visible {
+    display: grid;
+}
+
+.overlay-panel {
+    width: min(360px, 100%);
+    border-radius: 8px;
+    padding: 24px;
+    text-align: center;
+    background: rgba(24, 28, 23, 0.92);
+    border: 1px solid rgba(247, 242, 231, 0.16);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.46);
+}
+
+.overlay-panel p,
+.overlay-panel h2 {
+    margin: 0;
+}
+
+.overlay-panel p {
+    color: var(--mint);
+    font-weight: 700;
+    font-size: 0.86rem;
+}
+
+.overlay-panel h2 {
+    margin-top: 8px;
+    font-size: clamp(1.7rem, 4vw, 2.4rem);
+    line-height: 1.05;
+    letter-spacing: 0;
+}
+
+.primary-button {
+    min-width: 154px;
+    min-height: 48px;
+    margin-top: 22px;
+    border-radius: 8px;
+    color: #10200d;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--lime), var(--amber));
+    box-shadow: 0 12px 28px rgba(156, 255, 110, 0.18);
+}
+
+.control-deck {
+    grid-area: deck;
+    min-height: 92px;
+    border-radius: 8px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 240px);
+    gap: 16px;
+    align-items: center;
+    padding: 16px;
+}
+
+.level-track {
+    min-width: 0;
+}
+
+.level-track span {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+.track {
+    height: 12px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(247, 242, 231, 0.09);
+    border: 1px solid rgba(247, 242, 231, 0.12);
+}
+
+.track i {
+    display: block;
+    width: 0%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--mint), var(--lime), var(--amber));
+    transition: width 220ms ease;
+}
+
+.volume-control {
+    min-width: 0;
+    display: grid;
+    gap: 9px;
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+.volume-control input {
+    width: 100%;
+    accent-color: var(--lime);
+}
+
+.dpad {
+    grid-area: dpad;
+    border-radius: 8px;
+    display: grid;
+    grid-template-columns: repeat(3, 72px);
+    grid-template-rows: repeat(3, 72px);
+    place-content: center;
+    gap: 10px;
+    padding: 24px;
+}
+
+.dpad-button {
+    width: 72px;
+    height: 72px;
+    border-radius: 8px;
+    color: var(--text);
+    background: linear-gradient(180deg, #242a22, #181c17);
+    border: 1px solid rgba(247, 242, 231, 0.14);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.dpad-button.up {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.dpad-button.left {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.dpad-button.center {
+    grid-column: 2;
+    grid-row: 2;
+    pointer-events: none;
+    background:
+        linear-gradient(135deg, transparent 43%, rgba(255, 206, 88, 0.38) 43% 57%, transparent 57%),
+        linear-gradient(45deg, transparent 43%, rgba(68, 226, 161, 0.36) 43% 57%, transparent 57%),
+        rgba(247, 242, 231, 0.05);
+}
+
+.dpad-button.right {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+.dpad-button.down {
+    grid-column: 2;
+    grid-row: 3;
+}
+
+@media (max-width: 920px) {
+    .app-shell {
+        width: min(720px, calc(100vw - 24px));
+        padding: 12px 0;
+    }
+
+    .play-surface {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "hud"
+            "game"
+            "deck"
+            "dpad";
+    }
+
+    .hud {
+        grid-template-columns: 1fr;
+    }
+
+    .actions {
+        justify-content: stretch;
+    }
+
+    .icon-button {
+        width: 100%;
+    }
+
+    .dpad {
+        grid-template-columns: repeat(3, 64px);
+        grid-template-rows: repeat(3, 64px);
+        padding: 18px;
+    }
+
+    .dpad-button {
+        width: 64px;
+        height: 64px;
+    }
+}
+
+@media (max-width: 560px) {
+    .app-shell {
+        width: min(100vw - 16px, 520px);
+        padding: 8px 0;
+    }
+
+    .hud,
+    .control-deck {
+        padding: 12px;
+    }
+
+    .brand-mark {
+        width: 46px;
+        height: 46px;
+    }
+
+    .stats {
+        gap: 8px;
+    }
+
+    .stat {
+        min-height: 56px;
+        padding: 9px;
+    }
+
+    .control-deck {
+        grid-template-columns: 1fr;
+    }
+
+    .speed-chip {
+        top: 10px;
+        right: 10px;
+    }
+
+    .overlay {
+        padding: 16px;
+    }
+}
